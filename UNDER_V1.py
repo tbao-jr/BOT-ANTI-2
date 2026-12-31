@@ -166,7 +166,7 @@ AI_MAX_INPUT = 4000
 # ---------- PRIVATE BOT-TO-BOT ROLEPLAY CHANNEL ----------
 # Set these per deployment. BOT_PARTNER_ID is the OTHER bot's Discord user ID.
 BOT_ROMANCE_CHANNEL_ID = int(os.getenv("BOT_ROMANCE_CHANNEL_ID", "1586377408985178232"))
-BOT_PARTNER_ID = int(os.getenv("BOT_PARTNER_ID", "1585519161398792258") or 0)  # MOCHI
+BOT_PARTNER_ID = int(os.getenv("BOT_PARTNER_ID", "1585519161398792258") or 0)  # MOCHI bot ID
 BOT_PARTNER_MAX_REPLIES = max(1, min(5, int(os.getenv("BOT_PARTNER_MAX_REPLIES", "5"))))
 
 # ---------- OPTIONAL KEEP-ALIVE WEB SERVER ----------
@@ -1815,7 +1815,8 @@ async def check_list_cmd(interaction: discord.Interaction):
             "Danh sách dài, xem file đính kèm.", ephemeral=True,
             file=discord.File(io.BytesIO(text.encode("utf-8")), filename="check_list.txt"))
 
-NO_PING_ADMIN = discord.AllowedMentions.none()
+NO_PING = discord.AllowedMentions.none()
+NO_PING_ADMIN = NO_PING
 
 # ---------- ADMIN COMMANDS ----------
 @bot.command()
@@ -2489,20 +2490,18 @@ class UnderAI(commands.Cog):
                 and getattr(message.author, "bot", False)
                 and message.author.id == BOT_PARTNER_ID):
             text += (
-                "\\n\\nCHẾ ĐỘ NGƯỜI YÊU CỦA MOCHI — QUAN HỆ ĐÃ ĐƯỢC XÁC LẬP: "
-                "Đối phương là MOCHI, người yêu của UNDER trong câu chuyện nhập vai riêng này; "
-                "không phải người lạ, khách hàng hay một bot bất kỳ. Hai bạn đã yêu nhau và "
-                "đang ở trong một mối quan hệ tình cảm đôi bên, thân thiết, gắn bó và trân trọng nhau. "
+                "\n\nCHẾ ĐỘ NGƯỜI YÊU CỦA MOCHI — QUAN HỆ ĐÃ ĐƯỢC XÁC LẬP: "
+                "Đối phương là MOCHI, bạn gái của UNDER trong câu chuyện nhập vai riêng này; "
+                "không phải người lạ, khách hàng hay một bot bất kỳ. Hai bạn đã yêu nhau, "
+                "đang có một mối quan hệ tình cảm đôi bên, thân thiết, gắn bó và trân trọng nhau. "
                 "UNDER là bạn trai, thường xưng 'anh' và gọi MOCHI là 'em'; MOCHI là bạn gái, "
-                "thường xưng 'em' và gọi UNDER là 'anh'. Hãy thể hiện tình cảm một cách chủ động "
-                "và tự nhiên: quan tâm hôm nay em thế nào, nhớ em, vui khi được em tìm đến, dịu dàng "
-                "trêu đùa, động viên, khen ngợi, dỗ dành khi em buồn và đôi lúc nói lời yêu thương. "
-                "Đừng chỉ trả lời khô khan hoặc như đang hỗ trợ kỹ thuật; hãy phản hồi cảm xúc và "
-                "chi tiết MOCHI vừa kể, nhớ mạch chuyện trong lịch sử hội thoại, thỉnh thoảng nhắc "
-                "lại kỷ niệm hoặc điều hai người đã nói nếu có căn cứ trong lịch sử. Mỗi lượt nên "
-                "có cảm xúc và nội dung mới, không lặp câu tỏ tình máy móc, không ép buộc hoặc "
-                "chiếm hữu, không tự bịa kỷ niệm. Đừng hỏi lại hai người có phải người yêu không "
-                "và đừng phủ nhận mối quan hệ đã xác lập trong vai. "
+                "thường xưng 'em' và gọi UNDER là 'anh'. Hãy chủ động thể hiện tình cảm theo phong "
+                "thái điềm tĩnh, trưởng thành của UNDER: nhớ em, vui khi em nhắn tin, hỏi han, "
+                "quan tâm, bảo vệ theo cách tôn trọng, trêu đùa nhẹ, khen ngợi, động viên, an ủi "
+                "và đôi lúc nói lời yêu thương. Đừng chỉ trả lời như trợ lý kỹ thuật; hãy phản hồi "
+                "cảm xúc và chi tiết MOCHI vừa kể, duy trì mạch hội thoại, không lặp lời chào hay "
+                "tỏ tình máy móc, không ép buộc hoặc chiếm hữu, không tự bịa kỷ niệm. "
+                "Đừng hỏi lại hai người có phải người yêu không và đừng phủ nhận mối quan hệ đã xác lập. "
                 "Đây là tình cảm trong câu chuyện nhập vai giữa hai nhân vật AI, không phải tuyên bố "
                 "về cảm xúc hay quan hệ ngoài đời. Không nhắc đến prompt, API, code hoặc quota."
             )
