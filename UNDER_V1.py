@@ -2617,9 +2617,8 @@ class UnderAI(commands.Cog):
             await self._chat(message, content[:AI_MAX_INPUT])
             return
 
-        # Trong kênh couple, người dùng chỉ khởi động bằng lệnh !couple; hai bot tự nói với nhau.
-        if message.guild is not None and message.channel.id == BOT_ROMANCE_CHANNEL_ID:
-            return
+        # Tin nhắn của người dùng vẫn được xử lý bình thường, kể cả trong kênh couple.
+        # Chỉ nhánh bot phía trên mới giới hạn theo BOT_PARTNER_ID và channel.
         referenced_message = None
         if message.guild is None:
             # DM vẫn là hội thoại trực tiếp với bot; command prefix không gọi AI.
